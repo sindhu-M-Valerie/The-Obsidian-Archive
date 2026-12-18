@@ -625,6 +625,18 @@ button { color: inherit; }
     right: max(12px, env(safe-area-inset-right));
     top: max(12px, env(safe-area-inset-top));
   }
+  .archive-brand {
+    min-width: 0;
+  }
+  .archive-brand div {
+    min-width: 0;
+  }
+  .archive-brand small {
+    max-width: 52vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .brand-seal {
     width: 44px;
     height: 44px;
@@ -700,12 +712,18 @@ button { color: inherit; }
   }
   .grand-archive-artwork,
   .investigation-artwork {
+    object-fit: cover;
     object-position: center;
   }
 
   .opening-content {
-    bottom: max(28px, env(safe-area-inset-bottom));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
   }
+  .opening-content::-webkit-scrollbar { display: none; }
   .skip-intro {
     top: max(12px, env(safe-area-inset-top));
     right: max(12px, env(safe-area-inset-right));
@@ -726,6 +744,12 @@ button { color: inherit; }
   }
   .opening-narrative {
     display: none;
+  }
+  .opening-tagline {
+    margin-top: 14px;
+  }
+  .opening-actions {
+    margin-top: 12px;
   }
   .opening-tagline {
     max-width: 95%;
