@@ -120,19 +120,19 @@ export const investigationObjects = {
     sections: [
       {
         heading: 'Context and risk',
-        text: 'Sulli Deals and Bulli Bai involved targeted harassment cases.',
+        text: 'The case studies concerned targeted harassment and the heightened risk posed to named individuals by coordinated abuse.',
       },
       {
         heading: 'Nature of the work',
-        text: 'The casework is presented as part of Trust & Safety investigation work. Sensitive investigative details are not reproduced here.',
+        text: 'Presented only at a portfolio-summary level; sensitive investigative details, evidence and internal processes are omitted.',
       },
       {
         heading: 'Role and contribution',
-        text: 'Supported work as part of the GitHub / Microsoft Trust & Safety Specialist II role.',
+        text: 'Supported relevant Trust & Safety work in the GitHub / Microsoft Trust & Safety Specialist II role.',
       },
       {
         heading: 'Coordination and significance',
-        text: 'Work was handled through relevant policy and cross-functional collaboration. The cases are significant examples of targeted harassment requiring coordinated response.',
+        text: 'The work required policy and cross-functional coordination and is significant as an example of targeted-harassment response.',
       },
     ],
   },
@@ -147,7 +147,7 @@ export const investigationObjects = {
       },
       {
         heading: 'Nature of the investigation',
-        text: 'Work concerned supply-chain abuse in the GitHub / Microsoft Trust & Safety context. Confidential investigative details are not disclosed here.',
+        text: 'The work concerned supply-chain abuse within the GitHub / Microsoft Trust & Safety context. Confidential evidence and investigative details are omitted.',
       },
       {
         heading: 'Role and contribution',
@@ -155,7 +155,7 @@ export const investigationObjects = {
       },
       {
         heading: 'Coordination and significance',
-        text: 'The work involved cross-functional collaboration. The incident is significant for its reported scale and supply-chain risk.',
+        text: 'The work involved cross-functional coordination. The incident is significant for its reported scale of approximately 23,000 repositories and supply-chain risk.',
       },
     ],
   },

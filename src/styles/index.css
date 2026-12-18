@@ -74,7 +74,35 @@ button { color: inherit; }
 .archive-hotspot:focus-visible {
   transform: scale(1.12);
   background: rgba(183,155,112,.35);
-  outline: none;
+  outline: 2px solid #d6c3a1;
+  outline-offset: 5px;
+}
+.archive-hotspot::after {
+  content: attr(aria-label);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: 220px;
+  transform: translate(-50%, 4px);
+  border: 1px solid rgba(183,155,112,.55);
+  background: rgba(23,21,18,.94);
+  color: #d6c3a1;
+  padding: 7px 9px;
+  font: 9px/1.2 Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s, transform .18s;
+  box-shadow: 0 8px 24px rgba(8,7,6,.45);
+}
+.archive-hotspot:hover::after,
+.archive-hotspot:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 .archive-hotspot span {
   position: absolute;
@@ -118,6 +146,45 @@ button { color: inherit; }
   background:
     radial-gradient(circle at 52% 46%, transparent 44%, rgba(8,7,6,.48) 112%),
     linear-gradient(180deg, rgba(8,7,6,.1), transparent 24%, rgba(8,7,6,.32));
+}
+.investigation-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.window-rain {
+  position: absolute;
+  left: 5%;
+  top: 3%;
+  width: 24%;
+  height: 44%;
+  opacity: .18;
+  background: repeating-linear-gradient(108deg, transparent 0 13px, rgba(173,198,210,.5) 14px 15px, transparent 16px 22px);
+  filter: blur(.15px);
+  transform: skewX(-4deg);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 92%);
+  animation: rain-fall 1.8s linear infinite;
+}
+.desk-candle-glow {
+  position: absolute;
+  right: 15%;
+  bottom: 18%;
+  width: 22%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,173,98,.18), rgba(255,173,98,.05) 38%, transparent 68%);
+  filter: blur(8px);
+  animation: candle-breathe 3.8s ease-in-out infinite alternate;
+}
+@keyframes rain-fall {
+  from { background-position: 0 -44px; }
+  to { background-position: 0 44px; }
+}
+@keyframes candle-breathe {
+  from { opacity: .58; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1.08); }
 }
 .investigation-hotspots { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .investigation-hotspot { pointer-events: auto; width: 30px; height: 30px; font-size: 0; color: transparent; }
@@ -386,6 +453,7 @@ button { color: inherit; }
   backdrop-filter: blur(14px);
 }
 .room-menu.is-open { transform: translateX(0); }
+.room-menu-backdrop { display: none; }
 .menu-label { color: #b79b70; font: 9px Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; }
 .room-menu nav { display: grid; }
 .room-menu nav button {
@@ -463,6 +531,11 @@ button { color: inherit; }
   box-shadow: 0 20px 70px rgba(0,0,0,.65);
   backdrop-filter: blur(12px);
 }
+.object-panel.investigation-panel {
+  left: auto;
+  right: 28px;
+  width: min(430px, calc(100% - 56px));
+}
 .object-panel.investigator-panel {
   background:
     linear-gradient(90deg, rgba(23,21,18,.96) 22%, rgba(23,21,18,.82)),
@@ -531,6 +604,138 @@ button { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Small-screen and touch-device refinements */
+@media (max-width: 700px), (pointer: coarse) {
+  html, body, #root,
+  .app-shell,
+  .experience,
+  .opening,
+  .archive-canvas,
+  .nocturne-experience,
+  .laboratory-experience,
+  .observatory-experience {
+    height: 100%;
+    height: 100dvh;
+  }
+
+  .archive-header {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    top: max(12px, env(safe-area-inset-top));
+  }
+  .brand-seal {
+    width: 44px;
+    height: 44px;
+  }
+  .menu-button {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  .room-menu {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    top: auto;
+    width: auto;
+    max-height: 72dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    transform: translateY(calc(100% + 20px));
+  }
+  .room-menu.is-open {
+    transform: translateY(0);
+  }
+  .room-menu-backdrop {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgba(8,7,6,.58);
+    backdrop-filter: blur(2px);
+  }
+  .room-menu nav button {
+    min-height: 56px;
+  }
+
+  .archive-hotspot,
+  .investigation-hotspot {
+    width: 44px;
+    height: 44px;
+  }
+  .archive-hotspot span {
+    inset: 15px;
+  }
+
+  .object-panel,
+  .object-panel.investigator-panel,
+  .object-panel.library-panel,
+  .object-panel.investigation-panel {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: auto;
+    max-height: min(68dvh, 560px);
+    padding: 20px 20px 24px;
+  }
+  .object-panel h2 { font-size: 25px; }
+  .panel-close {
+    width: 44px;
+    height: 44px;
+    right: 4px;
+    top: 4px;
+  }
+  .explore-hint {
+    display: none;
+  }
+  .archive-hotspot::after {
+    display: none;
+  }
+  .grand-archive-artwork,
+  .investigation-artwork {
+    object-position: center;
+  }
+
+  .opening-content {
+    bottom: max(28px, env(safe-area-inset-bottom));
+  }
+  .skip-intro {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    min-height: 44px;
+  }
+  .enter-button {
+    width: min(278px, 100%);
+  }
+}
+
+@media (max-width: 420px) {
+  .opening-content {
+    left: 16px;
+    right: 16px;
+  }
+  .opening-title {
+    font-size: clamp(38px, 13vw, 56px);
+  }
+  .opening-narrative {
+    display: none;
+  }
+  .opening-tagline {
+    max-width: 95%;
+  }
+  .room-menu {
+    padding: 18px;
+  }
+  .archive-brand small {
+    max-width: 190px;
+  }
 }
 
 .nocturne-experience {

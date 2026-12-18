@@ -35,6 +35,7 @@ export default function Interface({ selected, onClose, reducedMotion, onToggleMo
           : 'Observatory · V'
 
   const navigateRoom = (room) => {
+    setMenuOpen(false)
     if (room.name === 'The Grand Archive') onNavigate('archive')
     if (room.name === 'The Investigation Room') onNavigate('investigation')
     if (room.name === 'The Nocturne Express') onNavigate('nocturne')
@@ -62,6 +63,15 @@ export default function Interface({ selected, onClose, reducedMotion, onToggleMo
           <span>Archive rooms</span>
         </button>
       </header>
+
+      {menuOpen && (
+        <button
+          type="button"
+          className="room-menu-backdrop"
+          aria-label="Close archive rooms"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
 
       {hintVisible && (
         <div className="explore-hint">

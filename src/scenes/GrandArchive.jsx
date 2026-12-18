@@ -72,7 +72,6 @@ export default function GrandArchive({ reducedMotion }) {
       <ambientLight intensity={0.18} color="#9a927f" />
       <pointLight position={[4.5, 3.5, 3]} color="#f2a75d" intensity={1.8} distance={12} />
       <AtmosphericDust reducedMotion={reducedMotion} />
-      <ForegroundGlints reducedMotion={reducedMotion} />
     </>
   )
 }

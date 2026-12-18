@@ -4,6 +4,7 @@ import InvestigationRoom from '../scenes/InvestigationRoom'
 const investigationArtworkUrl = `${import.meta.env.BASE_URL}assets/concept-art/L8y2VOmYCWiKpEGb2Op6E2FjoMwB8SI3Cos7bJYQpg-YqUFpCmZlGsyp07tK3nM0ShgIZEKo0zHNCToCVl7IZn5ZHP5D5yxeEe7FM39IkMqPJ9ODqAbek-Bn3DzaGTo4Vllar7QB_zSbFH1fxiY41VcM0rwIrEXqfnpMPObt44ef0q2_HnGeQoMjP3RWpbx8.jpeg`
 
 export default function InvestigationExperience({ reducedMotion, onSelect }) {
+  const compactDevice = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches
   return (
     <div
       className="archive-canvas investigation-25d"
@@ -16,32 +17,38 @@ export default function InvestigationExperience({ reducedMotion, onSelect }) {
         alt=""
         aria-hidden="true"
       />
+      {!reducedMotion && (
+        <div className="investigation-atmosphere" aria-hidden="true">
+          <div className="window-rain" />
+          <div className="desk-candle-glow" />
+        </div>
+      )}
       <div className="investigation-hotspots" aria-label="Investigation Room objects">
-        <button type="button" className="archive-hotspot investigation-hotspot case-wall" onClick={() => onSelect('case-wall')}>
+        <button type="button" className="archive-hotspot investigation-hotspot case-wall" aria-label="The Case Wall" title="The Case Wall" onClick={() => onSelect('case-wall')}>
           <span aria-hidden="true" />The Case Wall
         </button>
-        <button type="button" className="archive-hotspot investigation-hotspot policy-ledger" onClick={() => onSelect('policy-ledger')}>
+        <button type="button" className="archive-hotspot investigation-hotspot policy-ledger" aria-label="The Policy Ledger" title="The Policy Ledger" onClick={() => onSelect('policy-ledger')}>
           <span aria-hidden="true" />The Policy Ledger
         </button>
-        <button type="button" className="archive-hotspot investigation-hotspot quality-dossier" onClick={() => onSelect('quality-dossier')}>
+        <button type="button" className="archive-hotspot investigation-hotspot quality-dossier" aria-label="The Quality Dossier" title="The Quality Dossier" onClick={() => onSelect('quality-dossier')}>
           <span aria-hidden="true" />The Quality Dossier
         </button>
-        <button type="button" className="archive-hotspot investigation-hotspot intelligence-desk" onClick={() => onSelect('intelligence-desk')}>
+        <button type="button" className="archive-hotspot investigation-hotspot intelligence-desk" aria-label="The Intelligence Desk" title="The Intelligence Desk" onClick={() => onSelect('intelligence-desk')}>
           <span aria-hidden="true" />The Intelligence Desk
         </button>
-        <button type="button" className="archive-hotspot investigation-hotspot ai-governance" onClick={() => onSelect('ai-governance')}>
+        <button type="button" className="archive-hotspot investigation-hotspot ai-governance" aria-label="The AI Governance File" title="The AI Governance File" onClick={() => onSelect('ai-governance')}>
           <span aria-hidden="true" />The AI Governance File
         </button>
-        <button type="button" className="archive-hotspot investigation-hotspot sulli-bulli" onClick={() => onSelect('sulli-bulli')}>
+        <button type="button" className="archive-hotspot investigation-hotspot sulli-bulli" aria-label="Sulli Deals / Bulli Bai" title="Sulli Deals / Bulli Bai" onClick={() => onSelect('sulli-bulli')}>
           <span aria-hidden="true" />Sulli Deals / Bulli Bai
         </button>
-        <button type="button" className="archive-hotspot investigation-hotspot tj-actions" onClick={() => onSelect('tj-actions')}>
+        <button type="button" className="archive-hotspot investigation-hotspot tj-actions" aria-label="tj-actions" title="tj-actions" onClick={() => onSelect('tj-actions')}>
           <span aria-hidden="true" />tj-actions
         </button>
       </div>
       <Canvas
         shadows
-        dpr={[1, 1.5]}
+        dpr={compactDevice ? [1, 1] : [1, 1.5]}
         camera={{ position: [0, 2.8, 9.2], fov: 48, near: 0.1, far: 80 }}
         gl={{ antialias: true, alpha: true }}
         onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
