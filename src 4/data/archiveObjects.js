@@ -1,0 +1,162 @@
+export const archiveObjects = {
+  journal: {
+    eyebrow: 'Personal file',
+    title: 'The Investigator',
+    text: 'A quiet observer with a taste for difficult truths. This archive introduces my work in Trust & Safety, investigation and thoughtful digital experiences.',
+  },
+  magnifier: {
+    eyebrow: 'Method',
+    title: 'Look closer',
+    text: 'My practice combines careful evidence, human judgement and systems thinking. Every clue is considered; every conclusion earns its place.',
+  },
+  letter: {
+    eyebrow: 'Correspondence',
+    title: 'A letter from the archive',
+    text: "Welcome, reader. Five chambers lie open to you. Begin at this desk, then follow the Archive rooms menu to the Investigation Room, the Nocturne Express, the Alchemist's Laboratory and the Observatory.",
+  },
+  clock: {
+    eyebrow: 'Curiosity',
+    title: 'The midnight clock',
+    text: 'It keeps no ordinary hour. Fourteen years have passed beneath its hands, from the first mapping queue to the newest AI-governance file. Board the Nocturne Express to travel them in order.',
+  },
+}
+
+export const environments = [
+  { name: 'The Grand Archive', status: 'open' },
+  { name: 'The Investigation Room', status: 'open' },
+  { name: 'The Nocturne Express', status: 'open' },
+  { name: "The Alchemist's Laboratory", status: 'open' },
+  { name: 'The Observatory', status: 'open' },
+]
+
+export const investigationObjects = {
+  'case-wall': {
+    eyebrow: 'GitHub / Microsoft · April 2021 – January 2026',
+    title: 'The Case Wall',
+    intro: 'Major investigations and complex abuse patterns.',
+    sections: [
+      {
+        heading: 'Trust & Safety Specialist II',
+        text: 'Developed and operationalised policies and enforcement playbooks. Investigated impersonation, account takeover, phishing, malware and coordinated abuse.',
+      },
+      {
+        heading: 'Casework',
+        text: 'Worked on the Sulli Deals and Bulli Bai targeted-harassment cases and supported investigation of the tj-actions supply-chain attack affecting approximately 23,000 repositories.',
+      },
+      {
+        heading: 'Coordination',
+        text: 'Collaborated with Engineering, Product, Policy, Legal and Support.',
+      },
+    ],
+  },
+  'policy-ledger': {
+    eyebrow: 'GitHub / Microsoft · April 2021 – January 2026',
+    title: 'The Policy Ledger',
+    intro: 'Policy development, enforcement standards and operational frameworks.',
+    sections: [
+      {
+        heading: 'Operational policy',
+        text: 'Developed and operationalised policies and enforcement playbooks.',
+      },
+      {
+        heading: 'Cross-functional standards',
+        text: 'Collaborated with Engineering, Product, Policy, Legal and Support.',
+      },
+    ],
+  },
+  'quality-dossier': {
+    eyebrow: 'Meta · May 2015 – April 2021',
+    title: 'The Quality Dossier',
+    intro: 'Quality leadership, calibration, coaching and performance improvements.',
+    sections: [
+      {
+        heading: 'Trust & Safety Quality Analyst',
+        text: 'Supported quality and consistency across a 108-member multilingual team.',
+      },
+      {
+        heading: 'Quality and operations',
+        text: 'Improved review accuracy by 25% and reduced high-risk case turnaround by 20%.',
+      },
+      {
+        heading: 'Reporting and coaching',
+        text: 'Built Tableau dashboards and leadership reporting; supported reviewer coaching and performance improvement.',
+      },
+    ],
+  },
+  'intelligence-desk': {
+    eyebrow: 'Professional chapters',
+    title: 'The Intelligence Desk',
+    intro: 'OSINT, threat hunting and intelligence work.',
+    sections: [
+      {
+        heading: 'ALICE — March 2026 – April 2026',
+        text: 'Senior Intelligence Consultant, Freelance. OSINT and threat hunting. Supported the Rapid Alert Team.',
+      },
+      {
+        heading: 'Google — November 2012 – April 2015',
+        text: 'Google Maps and Geo Operations. Mapping quality and Street View privacy. Quality processes and operational documentation.',
+      },
+      {
+        heading: 'CROWDSTRIKE — June 2026 – October 2026',
+        text: 'Legal Analyst — AI Governance & Legal Operations. Evaluated AI-agent outputs for accuracy and compliance. Worked with Salesforce workflows and audit-ready documentation. Built an AI-assisted policy tool.',
+      },
+    ],
+  },
+  'ai-governance': {
+    eyebrow: 'CrowdStrike · June 2026 – October 2026',
+    title: 'The AI Governance File',
+    intro: 'AI-agent evaluation, compliance and legal operations.',
+    sections: [
+      {
+        heading: 'Legal Analyst — AI Governance & Legal Operations',
+        text: 'Evaluated AI-agent outputs for accuracy and compliance. Worked with Salesforce workflows and audit-ready documentation. Built an AI-assisted policy tool.',
+      },
+    ],
+  },
+  'sulli-bulli': {
+    eyebrow: 'Professional case study',
+    title: 'Sulli Deals / Bulli Bai',
+    intro: 'Targeted harassment investigations.',
+    sections: [
+      {
+        heading: 'Context and risk',
+        text: 'The case studies concerned targeted harassment and the heightened risk posed to named individuals by coordinated abuse.',
+      },
+      {
+        heading: 'Nature of the work',
+        text: 'Presented only at a portfolio-summary level; sensitive investigative details, evidence and internal processes are omitted.',
+      },
+      {
+        heading: 'Role and contribution',
+        text: 'Supported relevant Trust & Safety work in the GitHub / Microsoft Trust & Safety Specialist II role.',
+      },
+      {
+        heading: 'Coordination and significance',
+        text: 'The work required policy and cross-functional coordination and is significant as an example of targeted-harassment response.',
+      },
+    ],
+  },
+  'tj-actions': {
+    eyebrow: 'Professional case study',
+    title: 'tj-actions supply-chain attack',
+    intro: 'Supply-chain abuse investigation support.',
+    sections: [
+      {
+        heading: 'Context and risk',
+        text: 'Supported investigation of the tj-actions supply-chain attack affecting approximately 23,000 repositories.',
+      },
+      {
+        heading: 'Nature of the investigation',
+        text: 'The work concerned supply-chain abuse within the GitHub / Microsoft Trust & Safety context. Confidential evidence and investigative details are omitted.',
+      },
+      {
+        heading: 'Role and contribution',
+        text: 'Supported investigation work in the Trust & Safety Specialist II role.',
+      },
+      {
+        heading: 'Coordination and significance',
+        text: 'The work involved cross-functional coordination. The incident is significant for its reported scale of approximately 23,000 repositories and supply-chain risk.',
+      },
+    ],
+  },
+}
