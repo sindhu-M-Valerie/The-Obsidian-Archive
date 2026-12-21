@@ -47,7 +47,7 @@ export function ClueStamp() {
 }
 
 /* ---------- Typewriter narrator at the bottom of each room ---------- */
-export function Narrator({ scene, reducedMotion, onNavigate, delay = 1200 }) {
+export function Narrator({ scene, reducedMotion, onNavigate, delay = 1200, quiet = false }) {
   const { found } = useGame()
   const progress = roomProgress(found, scene)
   const solved = progress.found === progress.total
@@ -93,7 +93,9 @@ export function Narrator({ scene, reducedMotion, onNavigate, delay = 1200 }) {
     return () => { window.clearTimeout(fade); window.clearTimeout(hide) }
   }, [done, solved])
 
-  if (!visible || !started) return null
+  // On phones, rooms that already open with their own intro stay uncluttered
+  // until they are solved; then the note returns with the way onward.
+  if (!visible || !started || (quiet && !solved)) return null
 
   return (
     <div className={`narrator ${leaving ? 'is-leaving' : ''}`} role="status" aria-live="polite">
