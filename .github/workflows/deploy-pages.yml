@@ -22,9 +22,18 @@ jobs:
         working-directory: Obsidian-Archive-upload
     steps:
       - uses: actions/checkout@v4
-      - name: Move uploaded files into place
+        with:
+          fetch-depth: 0
+      - name: Apply uploaded update folders (oldest first)
         run: |
-          if [ -d obsidian-winter-update ]; then cp -r obsidian-winter-update/. ./ ; fi
+          for d in */; do
+            d="${d%/}"
+            [ -d "$d/src" ] || [ -d "$d/public" ] || continue
+            echo "$(git log -1 --format=%ct -- "$d") $d"
+          done | sort -n | while read -r ts d; do
+            echo "Applying update folder: $d"
+            cp -r "$d/." ./
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: 20
