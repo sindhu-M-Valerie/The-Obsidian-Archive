@@ -22,6 +22,9 @@ jobs:
         working-directory: Obsidian-Archive-upload
     steps:
       - uses: actions/checkout@v4
+      - name: Move uploaded files into place
+        run: |
+          if [ -d obsidian-winter-update ]; then cp -r obsidian-winter-update/. ./ ; fi
       - uses: actions/setup-node@v4
         with:
           node-version: 20
