@@ -24,15 +24,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Apply uploaded update folders (oldest first)
+      - name: Apply uploaded update folders (oldest first, from anywhere in the repo)
+        working-directory: .
         run: |
-          for d in */; do
-            d="${d%/}"
+          find . -type d -name 'obsidian-*-update*' -not -path './.git/*' -not -path '*/node_modules/*' | while read -r d; do
             [ -d "$d/src" ] || [ -d "$d/public" ] || continue
             echo "$(git log -1 --format=%ct -- "$d") $d"
           done | sort -n | while read -r ts d; do
             echo "Applying update folder: $d"
-            cp -r "$d/." ./
+            cp -r "$d/." Obsidian-Archive-upload/
           done
       - uses: actions/setup-node@v4
         with:
