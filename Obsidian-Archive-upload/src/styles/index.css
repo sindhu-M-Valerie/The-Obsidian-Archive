@@ -1895,3 +1895,182 @@ button { color: inherit; }
   0%, 20% { transform: rotate(-90deg); }
   55%, 100% { transform: rotate(0deg); }
 }
+
+
+/* =====================================================================
+   RESPONSIVE PASS — phone-first spacing and touch targets.
+   Keeps the original artwork and desktop composition intact.
+   ===================================================================== */
+@media (max-width: 700px) {
+  html, body, #root { min-height: 100%; }
+  .app-shell, .experience { min-height: 100dvh; height: 100dvh; }
+  .archive-header {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    top: max(10px, env(safe-area-inset-top));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .archive-brand { gap: 7px; min-width: 0; }
+  .brand-seal { flex: 0 0 32px; width: 32px; height: 32px; font-size: 9px; }
+  .archive-brand b {
+    display: block;
+    max-width: 34vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(9px, 2.8vw, 12px);
+    letter-spacing: .07em;
+  }
+  .case-meter { flex: 0 0 auto; margin-left: auto; margin-right: 0; }
+  .header-actions { flex: 0 0 auto; gap: 5px; }
+  .menu-button {
+    min-width: 42px;
+    min-height: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 0 10px;
+  }
+  .menu-button span { display: none; }
+  .dossier-button { display: none; }
+  .case-meter { min-height: 42px; }
+  .room-menu {
+    position: fixed;
+    z-index: 30;
+    top: max(60px, calc(env(safe-area-inset-top) + 54px));
+    right: 10px;
+    width: min(390px, calc(100vw - 20px));
+    max-height: calc(100dvh - 78px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+    transform: translateX(calc(100% + 24px));
+  }
+  .room-menu.is-open { transform: translateX(0); }
+  .room-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    border: 0;
+    background: rgba(0,0,0,.48);
+    backdrop-filter: blur(2px);
+  }
+  .room-menu nav button { min-height: 62px; padding: 12px 0; }
+  .room-menu nav button b { font-size: 14px; }
+  .room-menu nav button small { font-size: 9px; }
+  .motion-toggle { min-height: 44px; }
+  .object-panel {
+    position: fixed;
+    z-index: 24;
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    max-height: min(72dvh, 620px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px 18px 22px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .object-panel h2 { max-width: calc(100% - 34px); font-size: clamp(22px, 6vw, 28px); line-height: 1.08; }
+  .object-panel > p, .object-panel .panel-copy,
+  .object-panel .panel-intro, .object-panel .panel-sections p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .object-panel .panel-sections h3 { font-size: 12px; }
+  .panel-close { position: absolute; top: 5px; right: 5px; width: 44px; height: 44px; }
+  .archive-hotspot, .investigation-hotspot {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    transform: translate(-5px, -5px);
+    touch-action: manipulation;
+  }
+  .archive-hotspot:active, .investigation-hotspot:active {
+    background: rgba(183,155,112,.42);
+    box-shadow: 0 0 0 7px rgba(183,155,112,.12), 0 0 26px rgba(183,155,112,.35);
+  }
+  .opening {
+    background-position: 57% center;
+    background-image:
+      linear-gradient(180deg, rgba(8,7,6,.18) 0%, rgba(8,7,6,.42) 35%, rgba(8,7,6,.88) 100%),
+      var(--opening-art);
+  }
+  .opening-vignette {
+    background:
+      linear-gradient(180deg, rgba(8,7,6,.12), rgba(8,7,6,.2) 28%, rgba(8,7,6,.86) 100%),
+      radial-gradient(circle at 55% 35%, transparent 12%, rgba(8,7,6,.48) 100%);
+  }
+  .opening-content {
+    left: 20px;
+    right: 20px;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    top: auto;
+    width: auto;
+    max-height: calc(100dvh - 92px - env(safe-area-inset-top));
+    transform: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 0 4px;
+  }
+  .opening-eyebrow { margin-bottom: 14px; font-size: 9px; letter-spacing: .24em; }
+  .opening-title { font-size: clamp(40px, 12.2vw, 68px); line-height: .86; }
+  .opening-title span:last-child { margin-left: .2em; }
+  .opening-tagline { max-width: 34ch; margin: 17px 0 0; font-size: 15px; line-height: 1.4; }
+  .opening-narrative { display: none; }
+  .opening-actions { margin-top: 20px; }
+  .enter-button { width: 100%; max-width: 340px; min-height: 54px; font-size: 10px; }
+  .skip-intro { top: max(10px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); min-height: 44px; }
+  .narrator {
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    gap: 6px;
+    padding: 10px 10px 10px 12px;
+  }
+  .narrator-text { min-width: 0; font-size: 12px; line-height: 1.4; }
+  .narrator-close { min-width: 36px; min-height: 36px; }
+  .narrator-next { min-height: 42px; }
+  .clue-stamp { top: max(62px, calc(env(safe-area-inset-top) + 56px)); }
+  .case-board-backdrop, .dossier-backdrop {
+    position: fixed;
+    inset: 0;
+    align-items: stretch;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  }
+  .case-board, .dossier-sheet {
+    width: 100%;
+    max-width: none;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .case-board > footer { gap: 12px; }
+  .case-board > footer button { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .archive-brand b { max-width: 30vw; font-size: 9px; }
+  .brand-seal { flex-basis: 29px; width: 29px; height: 29px; }
+  .case-meter { padding-left: 7px; padding-right: 7px; }
+  .opening-title { font-size: clamp(36px, 11.8vw, 48px); }
+  .opening-tagline { font-size: 14px; }
+  .enter-button { letter-spacing: .15em; }
+}
+@media (hover: none), (pointer: coarse) {
+  .archive-hotspot::after, .investigation-hotspot::after { display: none !important; }
+  .lens-cursor { display: none !important; }
+  button, a { -webkit-tap-highlight-color: rgba(183,155,112,.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-fog, .opening-dust i, .window-rain, .desk-candle-glow { animation: none !important; }
+}
